@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Microsoft 365 - Sign in</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #ececec;
+            color: #111;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 30px;
+        }
+
+        .login-container {
+            width: 600px;
+            max-width: 92%;
+            background: transparent;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 70px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .logo div:nth-child(1) { background: #f25022; }
+        .logo div:nth-child(2) { background: #7fba00; }
+        .logo div:nth-child(3) { background: #00a4ef; }
+        .logo div:nth-child(4) { background: #ffb900; }
+
+        .brand-text {
+            font-size: 50px;
+            font-weight: 600;
+            color: #737373;
+            line-height: 1;
+        }
+
+        h1 {
+            font-size: 62px;
+            font-weight: 600;
+            margin: 0 0 34px 0;
+            color: #111;
+        }
+
+        .field-group {
+            margin-bottom: 36px;
+        }
+
+        .input-wrapper {
+            border: 2px solid #b8c0c8;
+            background: #f5f5f5;
+            height: 78px;
+            padding: 10px 18px 12px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .input-label {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .input-label .required {
+            color: #d83b01;
+        }
+
+        .text-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 19px;
+            color: #222;
+            width: 100%;
+            padding-right: 90px;
+        }
+
+        .password-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            background: none;
+            border: none;
+            color: #007c89;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 10px 0 32px 0;
+            font-size: 21px;
+            color: #222;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 30px;
+            height: 30px;
+            accent-color: #12b8c5;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 68px;
+            background: #0a0a0a;
+            color: white;
+            border: none;
+            font-size: 23px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.95;
+        }
+
+        .lab-note {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+            .brand-text {
+                font-size: 34px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .checkbox-row {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="login-container">
+            <div class="brand">
+                <div class="logo">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="brand-text">Microsoft 365</div>
+            </div>
+
+            <h1>Sign in</h1>
+
+            <form method="POST" action="/procesar-login">
+                <input type="hidden" name="uid" value="{{ user_id }}">
+
+                <div class="field-group">
+                    <div class="input-wrapper">
+                        <div class="input-label">Email <span class="required">*</span></div>
+                        <input
+                            class="text-input"
+                            type="text"
+                            name="usuario_ficticio"
+                            value="jane@coolexample.com"
+                            placeholder="jane@coolexample.com"
+                        >
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="input-wrapper">
+                        <div class="input-label">Password <span class="required">*</span></div>
+
+                        <div class="password-row">
+                            <input
+                                class="text-input"
+                                id="passwordField"
+                                type="password"
+                                name="password_descartada"
+                                placeholder=""
+                            >
+                        </div>
+
+                        <button type="button" class="show-password" onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" name="keep_signed_in" checked>
+                    <span>Keep me signed in on this device</span>
+                </label>
+
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+
+            <div class="lab-note">
+                Simulación académica: el formulario no almacena contraseñas ni datos sensibles.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById("passwordField");
+            const button = document.querySelector(".show-password");
+
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                button.textContent = "Hide";
+            } else {
+                passwordField.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>

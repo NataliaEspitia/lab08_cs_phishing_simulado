@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Correo simulado - Outlook</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #1f1f1f;
+            color: #f3f2f1;
+        }
+
+        .outlook-window {
+            max-width: 980px;
+            margin: 0 auto;
+            background-color: #2b2b2b;
+            min-height: 100vh;
+            border-left: 1px solid #3a3a3a;
+            border-right: 1px solid #3a3a3a;
+        }
+
+        .subject-bar {
+            padding: 16px 22px;
+            font-size: 22px;
+            font-weight: 600;
+            background-color: #242424;
+            border-bottom: 1px solid #111;
+        }
+
+        .ai-button {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 8px 14px;
+            background-color: #5c2d91;
+            color: white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            padding: 28px 22px 16px;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6b6b6b, #b8b8b8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #222;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .sender-info {
+            flex: 1;
+        }
+
+        .sender-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e8e8e8;
+        }
+
+        .recipient {
+            margin-top: 8px;
+            color: #d0d0d0;
+            font-size: 16px;
+        }
+
+        .date {
+            color: #d0d0d0;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .toolbar {
+            padding: 0 22px 18px 96px;
+            color: #c9b3ff;
+            font-size: 22px;
+            letter-spacing: 10px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .message-body {
+            padding: 28px 22px 40px;
+            font-size: 19px;
+            line-height: 1.55;
+            color: #f5f5f5;
+        }
+
+        .message-body p {
+            margin-bottom: 22px;
+        }
+
+        .email-card {
+            background-color: #ffffff;
+            color: #242424;
+            border-radius: 14px;
+            margin-top: 28px;
+            overflow: hidden;
+            border: 1px solid #dedede;
+        }
+
+        .card-header {
+            background: linear-gradient(90deg, #001b5f, #1717a8);
+            color: white;
+            padding: 24px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .card-content {
+            padding: 28px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #6264a7;
+            color: white;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .warning {
+            margin-top: 22px;
+            padding: 14px;
+            border-left: 4px solid #f2c94c;
+            background-color: #fff8dc;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .lab-note {
+            margin-top: 22px;
+            color: #bdbdbd;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="outlook-window">
+        <div class="subject-bar">
+            [Simulación Lab 8] Validación de acceso al portal corporativo
+            <span class="ai-button">Resumir este correo electrónico</span>
+        </div>
+
+        <div class="message-header">
+            <div class="avatar">IT</div>
+
+            <div class="sender-info">
+                <div class="sender-name">Equipo de Seguridad Informática</div>
+                <div class="recipient">Para: usuario.demo@empresa-ficticia.local</div>
+                <div class="recipient">CC: Recursos Humanos</div>
+            </div>
+
+            <div class="date">Jue 07/05/2026 1:42 PM</div>
+        </div>
+
+        <div class="toolbar">☼ ☺ ↩ ↶ ⋯</div>
+
+        <div class="message-body">
+            <p>Hola:</p>
+
+            <p>
+                Como parte de una actualización de seguridad, solicitamos validar el acceso
+                al portal corporativo en el entorno de laboratorio.
+            </p>
+
+            <p>
+                Esta actividad tiene como objetivo reforzar buenas prácticas frente a correos
+                sospechosos, enlaces externos y solicitudes de autenticación.
+            </p>
+
+            <div class="email-card">
+                <div class="card-header">
+                    Validación de acceso requerida
+                </div>
+
+                <div class="card-content">
+                    <p>
+                        Para continuar con la validación académica del acceso,
+                        ingresa al portal de laboratorio usando el siguiente botón:
+                    </p>
+
+                    <a class="cta" href="/login-simulado?uid={{ user_id }}">
+                        Validar acceso
+                    </a>
+
+                    <div class="warning">
+                        Esta página pertenece a una simulación académica ficticia.
+                        No se enviará a usuarios reales ni se capturarán contraseñas.
+                    </div>
+                </div>
+            </div>
+
+            <p class="lab-note">
+                Nota para el laboratorio: este correo es una plantilla simulada para fines pedagógicos.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

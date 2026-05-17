@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Correo de seguimiento - Outlook</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #1f1f1f;
+            color: #f3f2f1;
+        }
+
+        .outlook-window {
+            max-width: 980px;
+            margin: 0 auto;
+            background-color: #2b2b2b;
+            min-height: 100vh;
+            border-left: 1px solid #3a3a3a;
+            border-right: 1px solid #3a3a3a;
+        }
+
+        .subject-bar {
+            padding: 16px 22px;
+            font-size: 22px;
+            font-weight: 600;
+            background-color: #242424;
+            border-bottom: 1px solid #111;
+        }
+
+        .ai-button {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 8px 14px;
+            background-color: #5c2d91;
+            color: white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            padding: 28px 22px 16px;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a8f6d, #c9f2dd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #123524;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .sender-info {
+            flex: 1;
+        }
+
+        .sender-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e8e8e8;
+        }
+
+        .recipient {
+            margin-top: 8px;
+            color: #d0d0d0;
+            font-size: 16px;
+        }
+
+        .date {
+            color: #d0d0d0;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .toolbar {
+            padding: 0 22px 18px 96px;
+            color: #c9b3ff;
+            font-size: 22px;
+            letter-spacing: 10px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .message-body {
+            padding: 28px 22px 40px;
+            font-size: 19px;
+            line-height: 1.55;
+            color: #f5f5f5;
+        }
+
+        .message-body p {
+            margin-bottom: 22px;
+        }
+
+        .training-card {
+            background-color: #ffffff;
+            color: #242424;
+            border-radius: 14px;
+            margin-top: 28px;
+            overflow: hidden;
+            border: 1px solid #dedede;
+        }
+
+        .card-header {
+            background: linear-gradient(90deg, #0b5c4a, #168764);
+            color: white;
+            padding: 24px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .card-content {
+            padding: 28px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        ul {
+            margin-top: 8px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .safe-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-left: 4px solid #168764;
+            background-color: #eaf7f2;
+            color: #1f3d34;
+            font-size: 14px;
+        }
+
+        .report-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-left: 4px solid #6264a7;
+            background-color: #f1f0ff;
+            color: #242424;
+            font-size: 14px;
+        }
+
+        .lab-note {
+            margin-top: 22px;
+            color: #bdbdbd;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="outlook-window">
+        <div class="subject-bar">
+            Aprendizaje de seguridad: simulación de phishing
+            <span class="ai-button">Resumir este correo electrónico</span>
+        </div>
+
+        <div class="message-header">
+            <div class="avatar">RH</div>
+
+            <div class="sender-info">
+                <div class="sender-name">Recursos Humanos y Seguridad Informática</div>
+                <div class="recipient">Para: usuario.demo@empresa-ficticia.local</div>
+                <div class="recipient">CC: Equipo de Formación</div>
+            </div>
+
+            <div class="date">Jue 07/05/2026 2:05 PM</div>
+        </div>
+
+        <div class="toolbar">☼ ☺ ↩ ↶ ⋯</div>
+
+        <div class="message-body">
+            <p>Hola:</p>
+
+            <p>
+                Interactuaste con una simulación académica de phishing realizada en un
+                entorno controlado. Esta actividad tuvo un propósito exclusivamente
+                formativo.
+            </p>
+
+            <p>
+                Durante el ejercicio no se recolectaron contraseñas ni datos sensibles.
+                Solo se registraron indicadores mínimos de interacción.
+            </p>
+
+            <div class="training-card">
+                <div class="card-header">
+                    Recomendaciones para prevenir phishing
+                </div>
+
+                <div class="card-content">
+                    <p>Ten en cuenta estas buenas prácticas:</p>
+
+                    <ul>
+                        <li>Verifica siempre el remitente del correo.</li>
+                        <li>No ingreses credenciales desde enlaces recibidos por correo.</li>
+                        <li>Revisa si el mensaje usa urgencia, presión o amenazas.</li>
+                        <li>Confirma que el dominio del enlace sea oficial.</li>
+                        <li>Reporta mensajes sospechosos por los canales definidos.</li>
+                    </ul>
+
+                    <div class="safe-box">
+                        Recuerda: si tienes dudas, no hagas clic. Primero verifica por un canal oficial.
+                    </div>
+
+                    <div class="report-box">
+                        Si sospechas de un incidente real, conserva el correo, no descargues adjuntos
+                        y repórtalo al equipo de seguridad.
+                    </div>
+                </div>
+            </div>
+
+            <p class="lab-note">
+                Nota para el laboratorio: este correo representa el mensaje de seguimiento formativo
+                solicitado en la simulación.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
